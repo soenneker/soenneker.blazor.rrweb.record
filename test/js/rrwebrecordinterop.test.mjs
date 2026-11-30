@@ -20,7 +20,7 @@ test('drains in order, preserves custom events, and retains the buffer on stop',
     const recorder = createInterop();
     try {
         recorder.start('{}');
-        recorder.addCustomEvent('test', '{"value":1}');
+        recorder.addCustomEvent('test', { value: 1 });
         assert.deepEqual(JSON.parse(recorder.getEvents(true)).map(e => e.type), [2, 5]);
         assert.deepEqual(JSON.parse(recorder.getEvents()), []);
         recorder.takeFullSnapshot();
@@ -64,7 +64,7 @@ test('a failed restart preserves the previous recording and releases ownership',
 test('custom events and snapshots require an active recording', () => {
     setup();
     const recorder = createInterop();
-    assert.throws(() => recorder.addCustomEvent('test', '{}'), /not started/);
+    assert.throws(() => recorder.addCustomEvent('test', {}), /not started/);
     assert.throws(() => recorder.takeFullSnapshot(), /not started/);
     recorder.dispose();
 });

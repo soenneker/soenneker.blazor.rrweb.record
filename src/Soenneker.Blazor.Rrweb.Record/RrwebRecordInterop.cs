@@ -66,7 +66,7 @@ public sealed class RrwebRecordInterop : IRrwebRecordInterop
     public ValueTask AddCustomEvent(string tag, JsonElement payload, CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(tag);
-        return InvokeVoid("addCustomEvent", cancellationToken, tag, payload.GetRawText());
+        return InvokeVoid("addCustomEvent", cancellationToken, tag, payload);
     }
 
     public ValueTask TakeFullSnapshot(bool isCheckout = false, CancellationToken cancellationToken = default)

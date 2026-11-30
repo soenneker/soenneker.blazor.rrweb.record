@@ -48,9 +48,9 @@ export function createInterop() {
             if (clear) events = [];
             return json;
         },
-        addCustomEvent(tag, payloadJson) {
+        addCustomEvent(tag, payload) {
             ensureActive();
-            globalThis.rrwebRecord.record.addCustomEvent(tag, JSON.parse(payloadJson));
+            globalThis.rrwebRecord.record.addCustomEvent(tag, payload);
         },
         takeFullSnapshot(isCheckout = false) {
             ensureActive();
