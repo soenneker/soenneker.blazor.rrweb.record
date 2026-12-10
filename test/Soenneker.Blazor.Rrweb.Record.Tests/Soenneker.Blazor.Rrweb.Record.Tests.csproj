@@ -29,6 +29,6 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.Node.Util" Version="11.0.466" />
+        <PackageReference Include="Soenneker.Node.Util" Version="11.0.467" />
     </ItemGroup>
 </Project>
