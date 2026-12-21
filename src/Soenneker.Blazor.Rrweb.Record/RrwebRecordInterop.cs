@@ -14,6 +14,11 @@ namespace Soenneker.Blazor.Rrweb.Record;
 
 public sealed class RrwebRecordInterop : IRrwebRecordInterop
 {
+    private static readonly RrwebRecordOptions _defaults = new();
+    private static readonly string _defaultJson = JsonSerializer.Serialize(_defaults, LibraryJsonContext.Default.RrwebRecordOptions);
+    private static readonly object _true = true;
+    private static readonly object _false = false;
+
     private const string _modulePath = "./_content/Soenneker.Blazor.Rrweb.Record/js/rrwebrecordinterop.min.js";
     private readonly IResourceLoader _resourceLoader;
     private readonly IModuleImportUtil _moduleImportUtil;
@@ -46,18 +51,18 @@ public sealed class RrwebRecordInterop : IRrwebRecordInterop
 
     public async ValueTask Start(RrwebRecordOptions? options = null, bool useCdn = true, CancellationToken cancellationToken = default)
     {
-        options ??= new RrwebRecordOptions();
+        options ??= _defaults;
         if (options.CheckoutEveryNth is <= 0 || options.CheckoutEveryNms is <= 0)
             throw new ArgumentOutOfRangeException(nameof(options), "Checkout intervals must be positive.");
         await Initialize(useCdn, cancellationToken);
-        await InvokeVoid("start", cancellationToken, JsonSerializer.Serialize(options, LibraryJsonContext.Default.RrwebRecordOptions));
+        await InvokeVoid("start", cancellationToken, ReferenceEquals(options, _defaults) ? _defaultJson : JsonSerializer.Serialize(options, LibraryJsonContext.Default.RrwebRecordOptions));
     }
 
     public ValueTask Stop(CancellationToken cancellationToken = default) => InvokeVoid("stop", cancellationToken);
 
     public async ValueTask<JsonElement[]> GetEvents(bool clear = false, CancellationToken cancellationToken = default)
     {
-        string json = await Invoke<string>("getEvents", cancellationToken, clear);
+        string json = await Invoke<string>("getEvents", cancellationToken, clear ? _true : _false);
         return JsonSerializer.Deserialize(json, LibraryJsonContext.Default.JsonElementArray)!;
     }
 
@@ -70,7 +75,7 @@ public sealed class RrwebRecordInterop : IRrwebRecordInterop
     }
 
     public ValueTask TakeFullSnapshot(bool isCheckout = false, CancellationToken cancellationToken = default)
-        => InvokeVoid("takeFullSnapshot", cancellationToken, isCheckout);
+        => InvokeVoid("takeFullSnapshot", cancellationToken, isCheckout ? _true : _false);
 
     private ValueTask InvokeVoid(string method, CancellationToken cancellationToken, params object?[] args)
     {
