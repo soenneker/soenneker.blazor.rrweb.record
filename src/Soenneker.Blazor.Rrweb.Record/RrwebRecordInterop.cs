@@ -16,8 +16,6 @@ public sealed class RrwebRecordInterop : IRrwebRecordInterop
 {
     private static readonly RrwebRecordOptions _defaults = new();
     private static readonly string _defaultJson = JsonSerializer.Serialize(_defaults, LibraryJsonContext.Default.RrwebRecordOptions);
-    private static readonly object _true = true;
-    private static readonly object _false = false;
 
     private const string _modulePath = "./_content/Soenneker.Blazor.Rrweb.Record/js/rrwebrecordinterop.min.js";
     private readonly IResourceLoader _resourceLoader;
@@ -62,7 +60,7 @@ public sealed class RrwebRecordInterop : IRrwebRecordInterop
 
     public async ValueTask<JsonElement[]> GetEvents(bool clear = false, CancellationToken cancellationToken = default)
     {
-        string json = await Invoke<string>("getEvents", cancellationToken, clear ? _true : _false);
+        string json = await Invoke<string>("getEvents", cancellationToken, clear);
         return JsonSerializer.Deserialize(json, LibraryJsonContext.Default.JsonElementArray)!;
     }
 
@@ -75,7 +73,7 @@ public sealed class RrwebRecordInterop : IRrwebRecordInterop
     }
 
     public ValueTask TakeFullSnapshot(bool isCheckout = false, CancellationToken cancellationToken = default)
-        => InvokeVoid("takeFullSnapshot", cancellationToken, isCheckout ? _true : _false);
+        => InvokeVoid("takeFullSnapshot", cancellationToken, isCheckout);
 
     private ValueTask InvokeVoid(string method, CancellationToken cancellationToken, params object?[] args)
     {
