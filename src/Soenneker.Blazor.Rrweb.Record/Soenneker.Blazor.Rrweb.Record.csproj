@@ -48,7 +48,7 @@
 
     <ItemGroup>
         <PackageReference Include="Soenneker.Asyncs.Initializers" Version="11.0.169" />
-        <PackageReference Include="Soenneker.Blazor.Utils.ResourceLoader" Version="11.0.2014" />
+        <PackageReference Include="Soenneker.Blazor.Utils.ResourceLoader" Version="11.0.2015" />
     </ItemGroup>
     <ItemGroup>
         <PackageReference Include="Soenneker.Gen.Web.Minifier" Version="11.0.198" PrivateAssets="all" />
